@@ -3,6 +3,7 @@ import Link from 'next/link';
 const products = [
   { href: '/zakupka-zarubezhnogo-po', label: 'Зарубежное ПО' },
   { href: 'https://takt.techcatalyst.ru', label: 'Takt' },
+  { href: '/fleet-5-3', label: 'Fleet 5.3' },
   { href: '/tarify', label: 'Тарифы' },
   { href: '/techcatalyst-vpn', label: 'TechCatalyst VPN' },
 ];
@@ -10,13 +11,13 @@ const products = [
 export function MarketingHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#e4e8f4] bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex min-h-[68px] max-w-[1180px] items-center gap-7 px-5 sm:px-7 lg:px-8 max-sm:min-h-[60px]">
+      <div className="mx-auto flex min-h-[68px] max-w-[1180px] items-center gap-3 px-5 sm:px-7 lg:gap-2.5 xl:gap-7 xl:px-8 max-sm:min-h-[60px]">
         <Link href="/" className="flex shrink-0 items-center gap-2 text-[18px] font-bold tracking-[-0.01em] text-[#0d1326]">
           <span className="text-[#2b46f0]">▲</span>
           <span>TechCatalyst</span>
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-5 lg:flex">
+        <nav className="ml-auto hidden items-center gap-2 whitespace-nowrap lg:flex xl:gap-5">
           <Link href="/#products" className="text-[14px] font-medium text-[#565e78] transition-colors hover:text-[#2b46f0]">
             Продукты
           </Link>
@@ -38,7 +39,7 @@ export function MarketingHeader() {
 
         <a
           href="#contact"
-          className="ml-auto inline-flex shrink-0 items-center justify-center rounded-[10px] border border-[#2b46f0] bg-[#2b46f0] px-5 py-2.5 text-[14px] font-semibold text-white transition hover:-translate-y-px hover:bg-[#1c33d4] lg:ml-0"
+          className="ml-auto inline-flex shrink-0 items-center justify-center rounded-[10px] border border-[#2b46f0] bg-[#2b46f0] px-3 py-2.5 text-[14px] font-semibold text-white transition hover:-translate-y-px hover:bg-[#1c33d4] sm:px-5 lg:ml-0"
         >
           Обсудить задачу
         </a>

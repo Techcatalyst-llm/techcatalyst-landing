@@ -10,6 +10,7 @@ import {
   FileCheck2,
   Globe2,
   KeyRound,
+  Layers,
   Network,
   ShieldCheck,
 } from 'lucide-react';
@@ -65,6 +66,17 @@ const products = [
     href: '/techcatalyst-vpn',
     cta: 'Открыть TechCatalyst VPN',
     icon: Network,
+  },
+  {
+    number: '05',
+    name: 'Fleet 5.3',
+    line: 'Подписки на GLM и Qwen',
+    description:
+      'Поставляем лицензии на ИИ-инструменты для разработки. Команды приобретают их для своих сотрудников, а партнёры могут продавать их заказчикам по сублицензионному договору в рамках согласованных прав.',
+    points: ['GLM и Qwen в одном продукте', 'Работа с кодом и тестами', 'Лицензии для продажи заказчикам'],
+    href: '/fleet-5-3',
+    cta: 'Открыть Fleet 5.3',
+    icon: Layers,
   },
 ];
 
