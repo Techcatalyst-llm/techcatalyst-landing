@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 
 interface ApplicationModalProps {
@@ -10,6 +10,7 @@ interface ApplicationModalProps {
   source?: string;
   language?: 'en' | 'ru';
   variant?: 'default' | 'business' | 'procurement' | 'ai' | 'vpn';
+  brief?: { heading: string; subtitle: string; example: string };
 }
 
 export default function ApplicationModal({
@@ -18,6 +19,7 @@ export default function ApplicationModal({
   source = 'unknown',
   language = 'en',
   variant = 'default',
+  brief,
 }: ApplicationModalProps) {
   const copy = {
     default: {
@@ -276,11 +278,18 @@ export default function ApplicationModal({
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const headingId = useId();
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+    if (!isOpen) return;
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    dialog?.showModal();
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = 'unset';
+      dialog?.close();
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
 
@@ -291,6 +300,7 @@ export default function ApplicationModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const submittedDialog = dialogRef.current;
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
@@ -312,7 +322,7 @@ export default function ApplicationModal({
             mvpDescription: '',
           });
           setSubmitStatus('idle');
-          onClose();
+          if (submittedDialog?.open && submittedDialog === dialogRef.current) onClose();
         }, 1600);
       } else {
         setSubmitStatus('error');
@@ -327,20 +337,20 @@ export default function ApplicationModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 font-sans" style={{ fontFeatureSettings: '"ss03"' }}>
-      <div className="absolute inset-0 bg-[rgba(28,29,31,.42)] backdrop-blur-sm" onClick={onClose} />
-
-      <div
-        className="relative w-full max-w-[560px] rounded-[8px] border border-[#e4e8f4] bg-white p-6 sm:p-7"
-        style={{
-          boxShadow: 'rgba(28, 40, 64, 0.1) 0px 2px 3px -2px, rgba(28, 40, 64, 0.04) 0px 4px 6px -2px',
-        }}
-      >
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={headingId}
+      onCancel={onClose}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+      className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[560px] overflow-y-auto overscroll-contain rounded-[8px] bg-transparent p-0 font-sans shadow-panel backdrop:bg-[rgba(28,29,31,.42)] backdrop:backdrop-blur-sm"
+      style={{ fontFeatureSettings: '"ss03"' }}
+    >
+      <div className="relative rounded-[8px] border border-[#e4e8f4] bg-white p-6 sm:p-7">
         <button
           type="button"
           onClick={onClose}
           className="absolute right-4 top-4 inline-flex rounded-[10px] border border-[#ccd5ea] bg-white p-2 text-[#565e78] transition-colors hover:bg-[#eef1f8] hover:text-[#0d1326]"
-          aria-label="Close"
+          aria-label={language === 'ru' ? 'Закрыть' : 'Close'}
         >
           <X className="h-5 w-5" />
         </button>
@@ -348,12 +358,13 @@ export default function ApplicationModal({
         <div className="mb-6 pr-10">
           <div className="mb-3 text-[12px] font-medium uppercase tracking-[0.08em] text-[#4c6bff]">{translations.badge}</div>
           <h3
+            id={headingId}
             className="text-[28px] font-medium leading-[1.23] tracking-[-0.42px] text-[#0d1326]"
             style={{ fontFeatureSettings: '"ss03"' }}
           >
-            {translations.title} <span>{translations.highlight}</span>
+            {brief?.heading ?? <>{translations.title} <span>{translations.highlight}</span></>}
           </h3>
-          <p className="mt-3 text-[14px] leading-[1.43] tracking-[-0.14px] text-[#565e78]">{translations.subtitle}</p>
+          <p className="mt-3 text-[14px] leading-[1.43] tracking-[-0.14px] text-[#565e78]">{brief?.subtitle ?? translations.subtitle}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -430,9 +441,9 @@ export default function ApplicationModal({
               value={formData.mvpDescription}
               onChange={handleChange}
               rows={4}
-              required={variant === 'procurement'}
+              required={Boolean(brief) || variant === 'procurement'}
               className="w-full resize-none rounded-[7px] border border-[#ccd5ea] bg-white px-3 py-3 text-[14px] text-[#0d1326] outline-none transition-colors focus:border-[#94a8ff] focus:ring-0"
-              placeholder={translations.placeholder.useCase}
+              placeholder={brief?.example ?? translations.placeholder.useCase}
             />
           </div>
 
@@ -485,6 +496,6 @@ export default function ApplicationModal({
           </p>
         </form>
       </div>
-    </div>
+    </dialog>
   );
 }
