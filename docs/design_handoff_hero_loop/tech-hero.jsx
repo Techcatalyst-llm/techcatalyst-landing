@@ -136,7 +136,7 @@ function HeroStage({ caretOn = true, lit = [0, 0, 0], pulseFrac = 0, pulseOp = 0
         React.createElement('a', { style: { display: 'inline-flex', alignItems: 'center', gap: 8, borderRadius: 10, padding: '13px 26px', fontSize: 15, fontWeight: 600, color: '#fff', background: C.brand600, boxShadow: '0 8px 20px -8px rgba(43,70,240,.45)', textDecoration: 'none' } }, 'Обсудить задачу →'),
         React.createElement('a', { style: { display: 'inline-flex', alignItems: 'center', gap: 8, borderRadius: 10, padding: '13px 26px', fontSize: 15, fontWeight: 600, color: C.ink700, background: '#fff', border: `1px solid ${C.lineStrong}`, textDecoration: 'none' } }, 'Смотреть продукты')),
       React.createElement('div', { style: { display: 'flex', gap: 10, marginTop: 28, flexWrap: 'wrap' } },
-        chip('ИП · договор и документы'), chip('Корпоративная поставка'), chip('Инженерное внедрение'))),
+        chip('ООО · договор и документы'), chip('Корпоративная поставка'), chip('Инженерное внедрение'))),
     // logo mark top-left
     React.createElement('div', { style: { position: 'absolute', left: 80, top: 56, display: 'flex', alignItems: 'center', gap: 9, fontSize: 18, fontWeight: 700, color: C.ink900, letterSpacing: '-0.02em' } },
       React.createElement('span', { style: { color: C.brand600, fontSize: 15 } }, '▲'), 'TechCatalyst'),

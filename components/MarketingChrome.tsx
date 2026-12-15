@@ -55,7 +55,7 @@ export function MarketingFooter({ note = 'Корпоративные техно�
           <div className="text-[15px] font-semibold text-[#0d1326]">TechCatalyst</div>
           <p className="mt-3 max-w-[520px] leading-[1.55] text-[#565e78]">{note}</p>
           <p className="mt-3 text-[#8d93ab]">
-            ИП Борисов Иван Анатольевич · ИНН 575307745402 · ОГРНИП 320574900010615
+            ООО «Техкаталист» · ИНН 5700019278 · ОГРН 1265700003128
           </p>
         </div>
 
@@ -69,6 +69,7 @@ export function MarketingFooter({ note = 'Корпоративные техно�
           <Link href="/privacy" className="text-[#565e78] transition-colors hover:text-[#2b46f0]">
             Политика конфиденциальности
           </Link>
+          <Link href="/access" className="text-[#565e78] transition-colors hover:text-[#2b46f0]">Правила доступа к персональным данным</Link>
           <Link href="/cookie" className="text-[#565e78] transition-colors hover:text-[#2b46f0]">
             Политика cookie
           </Link>

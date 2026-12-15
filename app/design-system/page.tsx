@@ -71,7 +71,7 @@ export default function DesignSystemPage() {
               </Button>
             </div>
             <div className="mt-[26px] flex flex-wrap gap-2.5">
-              <Chip>ИП · договор и документы</Chip>
+              <Chip>ООО · договор и документы</Chip>
               <Chip>Корпоративная поставка</Chip>
               <Chip>Инженерное внедрение</Chip>
             </div>

@@ -67,7 +67,7 @@ tokens where they already exist rather than hardcoding these hex values again.
         ink-700, same radius/padding/weight. Hover: border+text brand-600.
     - **Chips** — `margin-top: 28px`, wrapping row gap 10px. Each: inline-flex,
       gap 8px, 1px border line, bg #fff, radius 8px, padding 8/13px, 13.5px/500,
-      ink-500, with a 7px green status dot. Text: `ИП · договор и документы`,
+      ink-500, with a 7px green status dot. Text: `ООО · договор и документы`,
       `Корпоративная поставка`, `Инженерное внедрение`.
   - **Contour panel** — `left: 748, top: 120, width: 412, height: 480`. A white
     card, radius 16px, 1px border line, shadow

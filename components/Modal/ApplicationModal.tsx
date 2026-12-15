@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 
@@ -25,46 +24,34 @@ export default function ApplicationModal({
         badge: 'Launch request',
         title: 'Get started with',
         highlight: 'Tech Catalyst',
-        subtitle: 'Create your free account and tell us what you want to build.',
+        subtitle: 'Request an account and tell us what you want to build.',
         name: 'Name *',
         company: 'Company',
         email: 'Email *',
-        telegram: 'Telegram',
         useCase: 'Use case',
         placeholder: {
           name: 'John',
           company: 'Example Inc.',
           email: 'john@example.com',
-          telegram: '@username',
           useCase: 'Describe the product, expected traffic, target models or procurement constraints.',
         },
-        submitting: 'Submitting...',
-        submit: 'Create free account',
-        success: "Application submitted. We'll contact you soon.",
-        error: 'Request failed. Please try again.',
         requireCompany: false,
       },
       ru: {
         badge: 'Запрос доступа',
         title: 'Начните работу с',
         highlight: 'ТехКаталист',
-        subtitle: 'Создайте бесплатный аккаунт и коротко опишите ваш сценарий использования.',
+        subtitle: 'Запросите бесплатный аккаунт и коротко опишите ваш сценарий использования.',
         name: 'Имя *',
         company: 'Компания',
         email: 'Эл. почта *',
-        telegram: 'Telegram',
         useCase: 'Сценарий использования',
         placeholder: {
           name: 'Иван',
           company: 'ООО Пример',
           email: 'ivan@example.com',
-          telegram: '@username',
           useCase: 'Опишите продукт, ожидаемую нагрузку, интересующие модели или требования закупки.',
         },
-        submitting: 'Отправка...',
-        submit: 'Создать бесплатный аккаунт',
-        success: 'Заявка отправлена. Мы свяжемся с вами в ближайшее время.',
-        error: 'Отправка заявки прервалась. Попробуйте ещё раз.',
         requireCompany: false,
       },
     },
@@ -77,19 +64,13 @@ export default function ApplicationModal({
         name: 'Name *',
         company: 'Company *',
         email: 'Email *',
-        telegram: 'Telegram',
         useCase: 'Task *',
         placeholder: {
           name: 'John',
           company: 'Example Inc.',
           email: 'john@example.com',
-          telegram: '@username',
           useCase: 'Software procurement, AI integration, developer workstation security or corporate VPN.',
         },
-        submitting: 'Submitting...',
-        submit: 'Send request',
-        success: 'Request submitted. We will contact you shortly.',
-        error: 'Request failed. Please try again.',
         requireCompany: true,
       },
       ru: {
@@ -100,19 +81,13 @@ export default function ApplicationModal({
         name: 'Имя *',
         company: 'Компания *',
         email: 'Эл. почта *',
-        telegram: 'Telegram',
         useCase: 'Задача *',
         placeholder: {
           name: 'Иван',
           company: 'ООО «Компания»',
           email: 'ivan@company.ru',
-          telegram: '@username',
           useCase: 'Поставка ПО, интеграция ИИ, безопасное рабочее место разработчика или корпоративный VPN.',
         },
-        submitting: 'Отправка...',
-        submit: 'Отправить запрос',
-        success: 'Запрос отправлен. Мы свяжемся с вами в ближайшее время.',
-        error: 'Отправка заявки прервалась. Попробуйте ещё раз.',
         requireCompany: true,
       },
     },
@@ -126,20 +101,14 @@ export default function ApplicationModal({
         name: 'Name *',
         company: 'Company *',
         email: 'Email *',
-        telegram: 'Telegram',
         useCase: 'Software and requirements *',
         placeholder: {
           name: 'John',
           company: 'Example Inc.',
           email: 'john@example.com',
-          telegram: '@username',
           useCase:
             'For example: OpenAI / Claude / Microsoft 365 / Adobe, number of licenses, renewal date, contract or closing document requirements.',
         },
-        submitting: 'Submitting...',
-        submit: 'Request procurement estimate',
-        success: 'Request submitted. We will prepare the procurement route and contact you shortly.',
-        error: 'Request failed. Please try again.',
         requireCompany: true,
       },
       ru: {
@@ -151,20 +120,14 @@ export default function ApplicationModal({
         name: 'Имя *',
         company: 'Компания *',
         email: 'Эл. почта *',
-        telegram: 'Telegram',
         useCase: 'Какое ПО и какие требования *',
         placeholder: {
           name: 'Иван',
           company: 'ООО Пример',
           email: 'ivan@example.com',
-          telegram: '@username',
           useCase:
             'Например: OpenAI / Claude / Microsoft 365 / Adobe, число лицензий, дата продления, требования к договору и закрывающим документам.',
         },
-        submitting: 'Отправка...',
-        submit: 'Получить расчёт закупки',
-        success: 'Запрос отправлен. Подготовим маршрут закупки и свяжемся с вами.',
-        error: 'Отправка заявки прервалась. Попробуйте ещё раз.',
         requireCompany: true,
       },
     },
@@ -177,19 +140,13 @@ export default function ApplicationModal({
         name: 'Name *',
         company: 'Company *',
         email: 'Email *',
-        telegram: 'Telegram',
         useCase: 'AI task *',
         placeholder: {
           name: 'John',
           company: 'Example Inc.',
           email: 'john@example.com',
-          telegram: '@username',
           useCase: 'For example: 50 users, unified API, provider routing, limits and integration with an internal product.',
         },
-        submitting: 'Submitting...',
-        submit: 'Discuss AI project',
-        success: 'Request submitted. We will contact you shortly.',
-        error: 'Request failed. Please try again.',
         requireCompany: true,
       },
       ru: {
@@ -200,19 +157,13 @@ export default function ApplicationModal({
         name: 'Имя *',
         company: 'Компания *',
         email: 'Эл. почта *',
-        telegram: 'Telegram',
         useCase: 'Задача ИИ *',
         placeholder: {
           name: 'Иван',
           company: 'ООО «Компания»',
           email: 'ivan@company.ru',
-          telegram: '@username',
           useCase: 'Например: 50 пользователей, единый программный интерфейс, маршрутизация, лимиты и интеграция с внутренним продуктом.',
         },
-        submitting: 'Отправка...',
-        submit: 'Обсудить проект ИИ',
-        success: 'Запрос отправлен. Мы свяжемся с вами в ближайшее время.',
-        error: 'Отправка заявки прервалась. Попробуйте ещё раз.',
         requireCompany: true,
       },
     },
@@ -225,19 +176,13 @@ export default function ApplicationModal({
         name: 'Name *',
         company: 'Company *',
         email: 'Email *',
-        telegram: 'Telegram',
         useCase: 'VPN requirements *',
         placeholder: {
           name: 'John',
           company: 'Example Inc.',
           email: 'john@example.com',
-          telegram: '@username',
           useCase: 'For example: 80 users, managed VPN, dedicated egress IP, macOS and Windows.',
         },
-        submitting: 'Submitting...',
-        submit: 'Request VPN scope',
-        success: 'Request submitted. We will contact you shortly.',
-        error: 'Request failed. Please try again.',
         requireCompany: true,
       },
       ru: {
@@ -248,19 +193,13 @@ export default function ApplicationModal({
         name: 'Имя *',
         company: 'Компания *',
         email: 'Эл. почта *',
-        telegram: 'Telegram',
         useCase: 'Требования к VPN *',
         placeholder: {
           name: 'Иван',
           company: 'ООО «Компания»',
           email: 'ivan@company.ru',
-          telegram: '@username',
           useCase: 'Например: 80 пользователей, управляемый VPN, выделенный выходной IP-адрес, macOS и Windows.',
         },
-        submitting: 'Отправка...',
-        submit: 'Получить схему VPN',
-        success: 'Запрос отправлен. Мы свяжемся с вами в ближайшее время.',
-        error: 'Отправка заявки прервалась. Попробуйте ещё раз.',
         requireCompany: true,
       },
     },
@@ -271,12 +210,8 @@ export default function ApplicationModal({
     firstName: '',
     company: '',
     email: '',
-    telegram: '',
     mvpDescription: '',
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : 'unset';
     return () => {
@@ -289,39 +224,17 @@ export default function ApplicationModal({
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus('idle');
-
-    try {
-      const response = await fetch('/api/submit-application', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, source, type: variant }),
-      });
-
-      if (response.ok) {
-        setSubmitStatus('success');
-        setTimeout(() => {
-          setFormData({
-            firstName: '',
-            company: '',
-            email: '',
-            telegram: '',
-            mvpDescription: '',
-          });
-          setSubmitStatus('idle');
-          onClose();
-        }, 1600);
-      } else {
-        setSubmitStatus('error');
-      }
-    } catch {
-      setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
-    }
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity() || new FormData(form).get('consent') !== '2026-12-15') return;
+    const message = [
+      language === 'ru' ? 'Даю согласие на обработку данных для ответа на заявку.' : 'I consent to data processing for this enquiry.',
+      'https://techcatalyst.ru/consent (2026-12-15)',
+      source, formData.firstName, formData.company, formData.email, formData.mvpDescription,
+    ].join('\n');
+    window.location.href = 'mailto:info@2rm.ru?subject=' + encodeURIComponent('TechCatalyst / ' + variant)
+      + '&body=' + encodeURIComponent(message);
   };
 
   if (!isOpen) return null;
@@ -331,7 +244,7 @@ export default function ApplicationModal({
       <div className="absolute inset-0 bg-[rgba(28,29,31,.42)] backdrop-blur-sm" onClick={onClose} />
 
       <div
-        className="relative w-full max-w-[560px] rounded-[8px] border border-[#e4e8f4] bg-white p-6 sm:p-7"
+        className="relative max-h-[90dvh] overflow-y-auto w-full max-w-[560px] rounded-[8px] border border-[#e4e8f4] bg-white p-6 sm:p-7"
         style={{
           boxShadow: 'rgba(28, 40, 64, 0.1) 0px 2px 3px -2px, rgba(28, 40, 64, 0.04) 0px 4px 6px -2px',
         }}
@@ -356,13 +269,13 @@ export default function ApplicationModal({
           <p className="mt-3 text-[14px] leading-[1.43] tracking-[-0.14px] text-[#565e78]">{translations.subtitle}</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form method="post" onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label htmlFor="firstName" className="mb-1.5 block text-[14px] font-medium text-[#0d1326]">
               {translations.name}
             </label>
             <input
-              type="text"
+              type="text" maxLength={80}
               id="firstName"
               name="firstName"
               value={formData.firstName}
@@ -378,7 +291,7 @@ export default function ApplicationModal({
               {translations.company}
             </label>
             <input
-              type="text"
+              type="text" maxLength={80}
               id="company"
               name="company"
               value={formData.company}
@@ -405,20 +318,6 @@ export default function ApplicationModal({
             />
           </div>
 
-          <div>
-            <label htmlFor="telegram" className="mb-1.5 block text-[14px] font-medium text-[#0d1326]">
-              {translations.telegram}
-            </label>
-            <input
-              type="text"
-              id="telegram"
-              name="telegram"
-              value={formData.telegram}
-              onChange={handleChange}
-              className="w-full rounded-[7px] border border-[#ccd5ea] bg-white px-3 py-3 text-[14px] text-[#0d1326] outline-none transition-colors focus:border-[#94a8ff] focus:ring-0"
-              placeholder={translations.placeholder.telegram}
-            />
-          </div>
 
           <div>
             <label htmlFor="mvpDescription" className="mb-1.5 block text-[14px] font-medium text-[#0d1326]">
@@ -429,59 +328,42 @@ export default function ApplicationModal({
               name="mvpDescription"
               value={formData.mvpDescription}
               onChange={handleChange}
-              rows={4}
+              rows={4} maxLength={350}
               required={variant === 'procurement'}
               className="w-full resize-none rounded-[7px] border border-[#ccd5ea] bg-white px-3 py-3 text-[14px] text-[#0d1326] outline-none transition-colors focus:border-[#94a8ff] focus:ring-0"
               placeholder={translations.placeholder.useCase}
             />
           </div>
 
-          {submitStatus === 'success' ? (
-            <div className="rounded-[8px] border border-[#ccd5ea] bg-[#eef1f8] px-4 py-3 text-[14px] text-[#075a39]">
-              {translations.success}
+          {language === 'ru' ? (
+            <div style={{ fontSize: 14, lineHeight: 1.55, gridColumn: "1 / -1" }}>
+              <label>
+                <input type="checkbox" name="consent" value="2026-12-15" required style={{ width: 18, height: 18, verticalAlign: "middle" }} />{" "}
+                Даю ООО «Техкаталист» согласие на обработку моих данных для ответа на заявку.
+              </label>
+              <div style={{ textDecoration: "underline" }}>
+                <a target="_blank" rel="noopener noreferrer" href="/consent">Текст согласия</a> · <a target="_blank" rel="noopener noreferrer" href="/privacy">Политика конфиденциальности</a> · <a target="_blank" rel="noopener noreferrer" href="/access">Правила доступа</a>
+              </div>
+              Проверьте и отправьте письмо в своей почтовой программе.
             </div>
-          ) : null}
-
-          {submitStatus === 'error' ? (
-            <div className="rounded-[8px] border border-[#ccd5ea] bg-[#eef1f8] px-4 py-3 text-[14px] text-[#772322]">
-              {translations.error}
+          ) : (
+            <div style={{ fontSize: 14, lineHeight: 1.55, gridColumn: "1 / -1" }}>
+              <label>
+                <input type="checkbox" name="consent" value="2026-12-15" required style={{ width: 18, height: 18, verticalAlign: "middle" }} />{" "}
+                I consent to Techcatalyst LLC processing my data to respond to my enquiry.
+              </label>
+              <div style={{ textDecoration: "underline" }}>
+                <a target="_blank" rel="noopener noreferrer" href="/consent">Consent terms</a> · <a target="_blank" rel="noopener noreferrer" href="/privacy">Privacy policy</a> · <a target="_blank" rel="noopener noreferrer" href="/access">Data access</a>
+              </div>
+              Review and send the draft in your email app.
             </div>
-          ) : null}
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="inline-flex w-full items-center justify-center rounded-[10px] border border-[#0d1326] bg-[#0d1326] px-4 py-3 text-[14px] font-medium text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:border-[#aab3c8] disabled:bg-[#aab3c8]"
-          >
-            {isSubmitting ? translations.submitting : translations.submit}
+          )}
+          <button type="submit" className="w-full rounded-[10px] bg-[#0d1326] px-4 py-3 text-sm font-medium text-white">
+            {language === 'ru' ? 'Подготовить письмо' : 'Prepare email'}
           </button>
-
-          <p className="text-center text-[12px] leading-[1.5] tracking-[-0.14px] text-[#8d93ab]">
-            {language === 'ru' ? (
-              <>
-                Нажимая кнопку, вы соглашаетесь с{' '}
-                <Link href="/privacy" className="text-[#4c6bff] hover:text-[#0d1326]">
-                  политикой конфиденциальности
-                </Link>{' '}
-                и{' '}
-                <Link href="/cookie" className="text-[#4c6bff] hover:text-[#0d1326]">
-                  политикой cookie
-                </Link>
-                .
-              </>
-            ) : (
-              <>
-                By clicking the button, you agree to the{' '}
-                <Link href="/privacy" className="text-[#4c6bff] hover:text-[#0d1326]">
-                  privacy policy
-                </Link>{' '}
-                and{' '}
-                <Link href="/cookie" className="text-[#4c6bff] hover:text-[#0d1326]">
-                  cookie policy
-                </Link>
-                .
-              </>
-            )}
+          <p className="text-sm">
+            {language === 'ru' ? 'Если почта не открылась, напишите на ' : 'If your email app did not open, write to '}
+            <a href="mailto:info@2rm.ru">info@2rm.ru</a>
           </p>
         </form>
       </div>

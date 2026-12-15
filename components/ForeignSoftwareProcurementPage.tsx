@@ -764,8 +764,8 @@ export default function ForeignSoftwareProcurementPage() {
               Закупка зарубежного ПО для юридических лиц: ИИ-сервисы, облачные продукты и корпоративные лицензии с поставкой от 7 рабочих дней.
             </p>
             <div className="mt-4 grid gap-1 text-[14px] leading-[1.43] tracking-[-0.14px] text-[#8d93ab]">
-              <div>Исполнитель: ИП Борисов Иван Анатольевич</div>
-              <div>ИНН 575307745402 · ОГРНИП 320574900010615</div>
+              <div>Исполнитель: ООО «Техкаталист»</div>
+              <div>ИНН 5700019278 · ОГРН 1265700003128</div>
             </div>
           </div>
 
@@ -779,6 +779,7 @@ export default function ForeignSoftwareProcurementPage() {
             <Link href="/privacy" className="text-[#565e78] transition-colors hover:text-[#2b46f0]">
               Политика конфиденциальности
             </Link>
+          <Link href="/access" className="text-[#565e78] transition-colors hover:text-[#2b46f0]">Правила доступа к персональным данным</Link>
             <Link href="/cookie" className="text-[#565e78] transition-colors hover:text-[#2b46f0]">
               Политика cookie
             </Link>

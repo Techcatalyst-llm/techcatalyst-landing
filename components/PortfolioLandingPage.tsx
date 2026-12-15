@@ -149,7 +149,7 @@ export default function PortfolioLandingPage() {
               </div>
 
               <div className="mt-7 flex flex-wrap gap-2.5">
-                {['ИП · договор и документы', 'Корпоративная поставка', 'Инженерное внедрение'].map((item) => (
+                {['ООО · договор и документы', 'Корпоративная поставка', 'Инженерное внедрение'].map((item) => (
                   <span key={item} className="inline-flex items-center gap-2 rounded-[8px] border border-[#e4e8f4] bg-white px-[13px] py-2 text-[13.5px] font-medium text-[#565e78]">
                     <i aria-hidden className="h-[7px] w-[7px] shrink-0 rounded-full bg-[#0aa34f]" />
                     {item}
